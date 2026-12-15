@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2149
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.genengisco2149.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2149")
+  (:iri-base "https://itonami.cloud/ns/geneng-isco-2149#")
+
+  (class :geneng-isco-2149/EngineeringAnalysis
+    (:extends [:kotoba/Resource])
+    (:implements [:geneng-isco-2149/DomainGovernedArtifact])
+    (:primary-key :geneng-isco-2149/entityId)
+    (:required [:geneng-isco-2149/entityId :geneng-isco-2149/analysisTitle :geneng-isco-2149/analysisBody :geneng-isco-2149/draftTimestamp :geneng-isco-2149/reviewStatus :geneng-isco-2149/safetyFlagged])
+    (:invariant "The advisor may only propose operations within the closed vocabulary defined by geneng.operations; any proposal outside this set is refused.")
+    (:meaning "Proposes engineering operations including draft analysis, project data logging, safety risk flagging, and review requests."))
+
+  (class :geneng-isco-2149/EngineeringOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:geneng-isco-2149/DomainGovernedArtifact])
+    (:primary-key :geneng-isco-2149/entityId)
+    (:required [:geneng-isco-2149/entityId :geneng-isco-2149/operationKeyword :geneng-isco-2149/operationCategory :geneng-isco-2149/requiresSignOff :geneng-isco-2149/invocationCount])
+    (:invariant "Exactly four operations are permitted and two are forbidden (licensed engineer sign-off); any operation not in either set is treated as unkn")
+    (:meaning "Defines the closed set of permitted and forbidden operations for the general engineering actor."))
+
+  (class :geneng-isco-2149/SafetyGovernanceCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:geneng-isco-2149/DomainGovernedArtifact])
+    (:primary-key :geneng-isco-2149/entityId)
+    (:required [:geneng-isco-2149/entityId :geneng-isco-2149/checkType :geneng-isco-2149/checkResult :geneng-isco-2149/checkTimestamp :geneng-isco-2149/violationDetail])
+    (:invariant "The governor enforces project registration, prohibits direct actuation, prohibits certification issuance, and rejects any operation outside")
+    (:meaning "Applies independent safety and compliance checks before allowing any operation to proceed."))
+
+  (class :geneng-isco-2149/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:geneng-isco-2149/DomainGovernedArtifact])
+    (:primary-key :geneng-isco-2149/entityId)
+    (:required [:geneng-isco-2149/entityId :geneng-isco-2149/eventSequence :geneng-isco-2149/eventType :geneng-isco-2149/eventTimestamp :geneng-isco-2149/payloadHash :geneng-isco-2149/immutable])
+    (:invariant "Every ledger entry is immutable once written; no entry may be modified or deleted after recording.")
+    (:meaning "Maintains an append-only audit ledger of all state transitions, operations, and governance outcomes."))
+
+  (class :geneng-isco-2149/ProjectRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:geneng-isco-2149/DomainGovernedArtifact])
+    (:primary-key :geneng-isco-2149/entityId)
+    (:required [:geneng-isco-2149/entityId :geneng-isco-2149/projectName :geneng-isco-2149/registrationDate :geneng-isco-2149/registrationStatus :geneng-isco-2149/iscoCode])
+    (:invariant "The state machine is closed-loop: every advisor proposal passes through governor validation before reaching the store, and no state transiti")
+    (:meaning "Orchestrates the four roles (advisor, operations, governor, store) as a langgraph-clj StateGraph actor."))
+
+  (class :geneng-isco-2149/EngineerSignOff
+    (:extends [:kotoba/Resource])
+    (:implements [:geneng-isco-2149/DomainGovernedArtifact])
+    (:primary-key :geneng-isco-2149/entityId)
+    (:required [:geneng-isco-2149/entityId :geneng-isco-2149/signOffTimestamp :geneng-isco-2149/signOffStatus :geneng-isco-2149/licenseLevel :geneng-isco-2149/scopeLimitations])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A professional sign-off record issued by a licensed engineer for operations requiring certification."))
+
+  (relation :geneng-isco-2149/analysisBelongsToProject
+    (:from :geneng-isco-2149/EngineeringAnalysis)
+    (:to :geneng-isco-2149/ProjectRegistration)
+    (:foreign-key :geneng-isco-2149/entityId))
+
+  (relation :geneng-isco-2149/operationRequiresSignOff
+    (:from :geneng-isco-2149/EngineeringOperation)
+    (:to :geneng-isco-2149/EngineerSignOff)
+    (:foreign-key :geneng-isco-2149/entityId))
+
+  (relation :geneng-isco-2149/governanceCheckValidatesOperation
+    (:from :geneng-isco-2149/SafetyGovernanceCheck)
+    (:to :geneng-isco-2149/EngineeringOperation)
+    (:foreign-key :geneng-isco-2149/entityId))
+
+  (relation :geneng-isco-2149/auditEntryRecordsAnalysis
+    (:from :geneng-isco-2149/AuditLedgerEntry)
+    (:to :geneng-isco-2149/EngineeringAnalysis)
+    (:foreign-key :geneng-isco-2149/entityId))
+
+  (relation :geneng-isco-2149/auditEntryCapturesGovernance
+    (:from :geneng-isco-2149/AuditLedgerEntry)
+    (:to :geneng-isco-2149/SafetyGovernanceCheck)
+    (:foreign-key :geneng-isco-2149/entityId))
+
+  (action :geneng-isco-2149/draft-engineering-analysis
+    (:target :geneng-isco-2149/EngineeringAnalysis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new draft engineering analysis artifact for review by a licensed engineer."))
+
+  (action :geneng-isco-2149/flag-safety-risk
+    (:target :geneng-isco-2149/EngineeringAnalysis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an engineering analysis as flagged for safety concern, triggering governor review."))
+
+  (action :geneng-isco-2149/register-engineering-project
+    (:target :geneng-isco-2149/ProjectRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new engineering project in the governor's validation scope."))
+
+  (action :geneng-isco-2149/issue-engineer-sign-off
+    (:target :geneng-isco-2149/EngineerSignOff)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a professional sign-off by a licensed engineer for a permitted operation."))
+
+  (action :geneng-isco-2149/append-audit-ledger-entry
+    (:target :geneng-isco-2149/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the append-only audit ledger capturing state transitions."))
+
+  (action :geneng-isco-2149/evaluate-governance-check
+    (:target :geneng-isco-2149/SafetyGovernanceCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs an independent safety or compliance check against a proposed operation."))
+
+)

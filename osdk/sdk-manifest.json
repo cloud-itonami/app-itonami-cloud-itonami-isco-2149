@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-214-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2149",
+  "ontologySha256": "787eb271a24379bfc146c40f9ed302fffb96ef608f3784307466135aba9b020f",
+  "ontologyMetadataSha256": "edb8a9a9ac61b540ecbdc2dde6fa90e127803631575979a0262d9e82de4a754a",
+  "sdkTreeSha256": "155fb0952becdbc790c84046b827f95bf420c8bd10f6d76eabafadc1910d6ea9",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "df3c2bf36375ee5a217e0ccfbb3257c515c4a2e756f9e275ae23b617c7de1f42"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "550b0ee76404353aa7479397fd7cfcbe6996ccbd59bc9c5cde1a336640ef39ec"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6976e210da4ac1fcd75393a3461032e8087ceddd8557359d858a34f70745688a"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "df300624d1166a99f53da4771483f98e8985be3718eb3851ad7f35c222e11379"
+    },
+    {
+      "path": "sdk/ontology/actions/draftEngineeringAnalysis.ts",
+      "sha256": "38625cf60ac4165acc86e62761ce824fc1c0add653a67185e1a6f19af84f17cb"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateGovernanceCheck.ts",
+      "sha256": "63615e63611d40c83bdeca3fd8883a2ec13de0f5ec3bcbb2855c9fa0147d64d0"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyRisk.ts",
+      "sha256": "efc0bb48eaac495babb8ea0ebbf0a3b8802f1587eb2397cf86ff3fe2205778fa"
+    },
+    {
+      "path": "sdk/ontology/actions/issueEngineerSignOff.ts",
+      "sha256": "622f1ba46cf9502804c7450831f438dbaecb2e0ae4ad4097934184b67bf788d0"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEngineeringProject.ts",
+      "sha256": "54e20f25a35597c8d12f1e6f8ba98e6c0b923e25a8d3d5eb1f0be448d4282f98"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d0a1b29d31e7849946027c98893659315e4e7ad49feafcf8c698fb9797468805"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c66d7e8369de594faf9fd125b5c4696af140a372b206b6a9c41cdaec2eab528e"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "0ac62c76eac9efb8613f95902ce7f8f34cdb1f11501b7353a78412a1f4ca29fc"
+    },
+    {
+      "path": "sdk/ontology/objects/EngineerSignOff.ts",
+      "sha256": "4e001733833f246771b65875e88059f77c5769efe12b14bb0c4ae5f062d9cede"
+    },
+    {
+      "path": "sdk/ontology/objects/EngineeringAnalysis.ts",
+      "sha256": "a004f20e8d90662bd5955869c6fb2b677389cacc2b6c62c3d8ccfd40a2119057"
+    },
+    {
+      "path": "sdk/ontology/objects/EngineeringOperation.ts",
+      "sha256": "32698dd39e27ededa07e4a861ed84b3379b71173ccb8ceb304bf728221ccfcc7"
+    },
+    {
+      "path": "sdk/ontology/objects/ProjectRegistration.ts",
+      "sha256": "b9756257d60adfc23717d87e6b26c8f2f9f8d45f1e177354824607162525ec6c"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyGovernanceCheck.ts",
+      "sha256": "289fc0d6cf69ff43c3c99e7b77c36be562f2b639a8a96932f35b3cdee3273fb0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
