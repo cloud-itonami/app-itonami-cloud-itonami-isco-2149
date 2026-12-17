@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProjectRegistration } from './ProjectRegistration.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco2149ConceptNode } from './Isco2149ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EngineeringAnalysis {
+export namespace Isco2149CrosswalkEdge {
   export type PropertyKeys =
-    | 'analysisBody'
-    | 'analysisTitle'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'draftTimestamp'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reviewStatus'
-    | 'safetyFlagged'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly projectRecord: ProjectRegistration.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2149ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisBody'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly analysisBody: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisTitle'
+     *   display name: 'ConceptNodeId'
      */
-    readonly analysisTitle: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +58,15 @@ export namespace EngineeringAnalysis {
     /**
      *   property status: active
      *
-     *   display name: 'DraftTimestamp'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly draftTimestamp: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,15 +82,33 @@ export namespace EngineeringAnalysis {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewStatus'
+     *   display name: 'MappingRelation'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyFlagged'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly safetyFlagged: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace EngineeringAnalysis {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EngineeringAnalysis, EngineeringAnalysis.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2149CrosswalkEdge, Isco2149CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EngineeringAnalysis.Props = keyof EngineeringAnalysis.Props,
-  > = $Osdk.Instance<EngineeringAnalysis, OPTIONS, K>;
+    K extends keyof Isco2149CrosswalkEdge.Props = keyof Isco2149CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2149CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EngineeringAnalysis.Props = keyof EngineeringAnalysis.Props,
+    K extends keyof Isco2149CrosswalkEdge.Props = keyof Isco2149CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EngineeringAnalysis extends $ObjectTypeDefinition {
+export interface Isco2149CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EngineeringAnalysis';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2149CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EngineeringAnalysis.ObjectSet;
-    props: EngineeringAnalysis.Props;
-    linksType: EngineeringAnalysis.Links;
-    strictProps: EngineeringAnalysis.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EngineeringAnalysis';
-    description: 'A draft engineering analysis artifact produced by the advisor role for licensed engineer review.';
-    displayName: 'Engineering Analysis';
+    objectSet: Isco2149CrosswalkEdge.ObjectSet;
+    props: Isco2149CrosswalkEdge.Props;
+    linksType: Isco2149CrosswalkEdge.Links;
+    strictProps: Isco2149CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2149CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2149 concepts to external registries.';
+    displayName: 'ISCO-2149 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface EngineeringAnalysis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      projectRecord: $ObjectMetadata.Link<ProjectRegistration, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2149ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisBody'
+       *   display name: 'CanonicalTargetId'
        */
-      analysisBody: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisTitle'
+       *   display name: 'ConceptNodeId'
        */
-      analysisTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,21 +193,15 @@ export interface EngineeringAnalysis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DraftTimestamp'
+       *   display name: 'CrosswalkEdgeId'
        */
-      draftTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +217,33 @@ export interface EngineeringAnalysis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewStatus'
+       *   display name: 'MappingRelation'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyFlagged'
+       *   display name: 'OntologyVerificationState'
        */
-      safetyFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface EngineeringAnalysis extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EngineeringAnalysis';
+    rid: 'ri.Isco2149CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EngineeringAnalysis = {
+export const Isco2149CrosswalkEdge = {
   type: 'object',
-  apiName: 'EngineeringAnalysis',
+  apiName: 'Isco2149CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EngineeringAnalysis',
+    rid: 'ri.Isco2149CrosswalkEdge',
   },
-} satisfies EngineeringAnalysis & { internalDoNotUseMetadata: { rid: string } } as EngineeringAnalysis;
+} satisfies Isco2149CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2149CrosswalkEdge;
